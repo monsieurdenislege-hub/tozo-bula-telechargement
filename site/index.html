@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tozo Bula</title>
+<meta name="description" content="Tozo Bula, le jeu des transports de Kinshasa : moto, moto ya trois pneus, taxi et bus dans les 24 communes de la ville.">
+<link rel="icon" href="img/icone.png">
+<style>
+/* VOICE occasion : un jeu de rue kinois, fier et chaleureux, comme son menu
+   IDEA le menu du jeu lui-même : panneaux violet nuit bordés d'or, lettrage Lilita, la route aux tirets jaunes du logo
+   PICTURE la vraie image d'accueil du jeu en plein cadre, puis une route animée où passent les quatre engins
+   COLOUR violet nuit #140A24, or #FFC21A qui mène, orange #F28A0A en soutien, cyan #3FB8FF pour l'info
+   TYPE Lilita One (titres du jeu) + Barlow Condensed (textes du jeu)
+   LAYOUT image plein cadre, logo dans le coin bas gauche ; bandes pleine largeur ; au téléphone tout s'empile, logo d'abord */
+@font-face{font-family:Lilita;src:url(polices/LilitaOne-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(polices/BarlowCondensed-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(polices/BarlowCondensed-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(polices/BarlowCondensed-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Icones;src:url(polices/MaterialIconsRound-Regular.woff2) format("woff2");font-display:block}
+:root{color-scheme:dark;--nuit:#140a24;--nuit2:#1b0e30;--violet:#2b1546;--vclair:#4a2775;--neon:#9b5cff;--or:#ffc21a;--orclair:#ffe27a;--orange:#f28a0a;--cyan:#3fb8ff;--blanc:#fff8ee;--gris:#c9bce3;--rouge:#ff5a4d;--vert:#36d27a;--titre:Lilita,"Arial Black",Impact,sans-serif;--texte:Barlow,"Arial Narrow","Roboto Condensed",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--blanc);font:500 18px/1.5 var(--texte);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--orclair)}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em;color:var(--blanc);text-shadow:0 3px 0 #0a0414}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:clamp(22px,2.2vw,27px)}
+p{margin:0 0 .8em;max-width:68ch}
+.ic{font-family:Icones;font-weight:normal;font-style:normal;font-size:1.3em;line-height:1;display:inline-block;vertical-align:-.22em;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";text-transform:none;letter-spacing:0;white-space:nowrap}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.sous{color:var(--gris);font-size:20px}
+.or{color:var(--or)}
+/* barre */
+.barre{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--nuit) 90%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--violet)}
+.barre .in{display:flex;align-items:center;gap:14px;padding:8px max(3vw,16px)}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanc);font-family:var(--titre);font-size:24px;flex:none}
+.marque img{width:40px;height:40px;border-radius:10px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--gris);font-weight:700;font-size:17px;padding:10px 12px;border-radius:10px;white-space:nowrap}
+.nav a:hover{color:var(--blanc);background:var(--violet)}
+.nav a[aria-current=page]{color:var(--nuit);background:var(--or)}
+.nav a.dl{color:var(--or);border:2px solid var(--or)}
+.nav a.dl[aria-current=page]{color:var(--nuit)}
+@media(max-width:760px){.barre .in{flex-wrap:wrap;gap:4px;padding-bottom:4px}.nav{flex-basis:100%;justify-content:flex-start}.marque span{font-size:22px}}
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 22px;border-radius:14px;font:700 20px/1.1 var(--texte);text-decoration:none;cursor:pointer;border:3px solid #0a0414;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn.or{background:linear-gradient(#ffd54a,var(--orange));color:#2a1200;box-shadow:0 4px 0 #7a3c00}
+.btn.vio{background:var(--violet);color:var(--blanc);border-color:var(--vclair);box-shadow:0 4px 0 #0a0414}
+.btn.off{background:#2a2238;color:#a99cc0;border-color:#3b3150;cursor:default;box-shadow:none}
+.btn.off:hover{transform:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+/* panneau façon menu du jeu */
+.pan{background:linear-gradient(180deg,rgba(74,39,117,.55),rgba(27,14,48,.9));border:2px solid var(--or);border-radius:16px;padding:22px}
+.pan.doux{border-color:var(--vclair)}
+.grille{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.duo.inv{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:820px){.duo,.duo.inv{grid-template-columns:minmax(0,1fr)}.duo.inv>.img{order:-1}}
+.cap{border-radius:14px;border:2px solid var(--vclair);box-shadow:0 6px 0 #0a0414;cursor:zoom-in;width:100%;height:auto}
+.leg{color:var(--gris);font-size:16px;margin-top:8px}
+/* pages */
+[data-page]{display:none}
+[data-page].vue{display:block}
+/* héros */
+.heros{position:relative;min-height:min(88svh,820px);display:grid;align-items:end;overflow:hidden}
+.heros>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.heros::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,36,.92) 0%,rgba(20,10,36,.55) 38%,rgba(20,10,36,0) 65%),linear-gradient(0deg,var(--nuit) 0%,rgba(20,10,36,0) 30%)}
+.heros .in{position:relative;z-index:1;width:100%;padding-bottom:clamp(30px,6vh,70px)}
+.heros .logo{width:min(470px,80vw);filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.heros p{font-size:clamp(20px,2vw,24px);font-weight:600;max-width:34ch;margin-top:12px;text-shadow:0 2px 6px #000}
+.plat{color:var(--gris);font-size:17px;margin-top:14px}
+@media(max-width:700px){.heros{min-height:auto;padding-top:46vw}.heros::after{background:linear-gradient(0deg,var(--nuit) 0%,var(--nuit) 34%,rgba(20,10,36,.2) 62%,rgba(20,10,36,0) 100%)}.heros>img{height:70vw;object-position:58% 50%}.heros .logo{width:78vw}}
+/* route animée */
+.route{position:relative;height:118px;background:#2b2730;border-block:6px solid #5b5463;overflow:hidden}
+.route::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--or) 0 46px,transparent 46px 86px);animation:tirets 1.1s linear infinite}
+.route img{position:absolute;bottom:8px;height:86px;width:auto;animation:rouler linear infinite}
+@keyframes tirets{to{background-position:-86px 0}}
+@keyframes rouler{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 40px))}}
+@media(prefers-reduced-motion:reduce){.route::before,.route img{animation:none}.route img{transform:none}}
+/* chiffres */
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px}
+.chiffres div{background:var(--violet);border-radius:14px;padding:16px 18px;border-bottom:5px solid var(--or)}
+.chiffres b{display:block;font:400 clamp(34px,4vw,48px)/1 var(--titre);color:var(--or);white-space:nowrap}
+.chiffres span{color:var(--gris);font-size:17px}
+/* piliers */
+.pilier img{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:14px;cursor:zoom-in}
+.pilier h3 .ic{color:var(--or)}
+/* bande sacrée */
+.sacree{background:linear-gradient(120deg,#3a0c18,#5a1530);border-block:4px solid var(--rouge)}
+.sacree .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.sacree .ic{font-size:96px;color:var(--rouge)}
+@media(max-width:600px){.sacree .in{grid-template-columns:minmax(0,1fr)}.sacree .ic{font-size:64px}}
+/* tête de page */
+.tete{position:relative;overflow:hidden;min-height:340px;display:grid;align-items:end}
+.tete>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tete::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--nuit) 6%,rgba(20,10,36,.6) 55%,rgba(20,10,36,.35))}
+.tete .in{position:relative;z-index:1;width:100%}
+.tete p{font-size:21px;font-weight:600;text-shadow:0 2px 6px #000}
+/* modes */
+.mode .ic{font-size:44px;color:var(--or);display:block;margin-bottom:10px}
+.mode.cle{grid-column:span 2;border-width:3px}
+@media(max-width:600px){.mode.cle{grid-column:auto}}
+/* parcours d'une course */
+.etapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;margin-top:28px}
+.etapes::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:16px;background:#2b2730;border-radius:8px;box-shadow:inset 0 -3px 0 #5b5463}
+.etapes::after{content:"";position:absolute;left:5%;right:5%;top:41px;height:3px;background:repeating-linear-gradient(90deg,var(--or) 0 18px,transparent 18px 32px)}
+.etape{position:relative;z-index:1;text-align:center;padding:0 6px}
+.etape .rond{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--violet);border:4px solid var(--or);display:grid;place-items:center}
+.etape .rond .ic{font-size:40px;color:var(--or)}
+.etape b{display:block;font-family:var(--titre);font-weight:400;font-size:21px;line-height:1.1;margin-bottom:6px}
+.etape p{font-size:16px;color:var(--gris);margin:0 auto}
+@media(max-width:820px){.etapes{grid-template-columns:minmax(0,1fr);gap:14px}.etapes::before{left:34px;right:auto;top:20px;bottom:20px;width:16px;height:auto}.etapes::after{left:40px;right:auto;top:24px;bottom:24px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--or) 0 18px,transparent 18px 32px)}.etape{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;text-align:left;align-items:center}.etape .rond{margin:0}.etape p{margin:0}}
+/* systèmes */
+.sys{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px}
+.sys .ic{font-size:30px;color:var(--cyan);width:56px;height:56px;border-radius:14px;background:rgba(63,184,255,.12);display:grid;place-items:center}
+.sys h3{font-size:23px;margin-bottom:.25em}
+.sys p{font-size:17px;color:var(--gris);margin:0}
+/* tableaux */
+.scroll{overflow-x:auto;border-radius:14px;border:2px solid var(--vclair)}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #3a2556;vertical-align:top}
+th{background:var(--violet);color:var(--or);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plus{color:var(--vert);font-weight:700}
+.moins{color:var(--rouge);font-weight:700}
+kbd{font:700 15px var(--texte);background:var(--blanc);color:var(--nuit);border-radius:6px;padding:2px 8px;box-shadow:0 3px 0 #9a8fb0;white-space:nowrap}
+/* heures */
+.heure{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--vclair)}
+.heure img{width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+.heure div{padding:12px 16px;background:var(--nuit2)}
+.heure b{font-family:var(--titre);font-weight:400;font-size:22px}
+.heure span{display:block;color:var(--gris);font-size:16px}
+/* lieux */
+.lieux{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.lieu{background:var(--nuit2);border:2px solid var(--violet);border-radius:14px;overflow:hidden}
+.lieu img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;cursor:zoom-in}
+.lieu div{padding:12px 14px}
+.lieu b{display:block;font-size:20px;line-height:1.15}
+.lieu span{color:var(--gris);font-size:16px}
+.communes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.communes span{background:var(--violet);border:2px solid var(--vclair);border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px}
+.communes span.f{border-color:var(--or);color:var(--or)}
+/* engins */
+.engin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center}
+.engin .vis{background:radial-gradient(ellipse at 50% 70%,rgba(255,194,26,.28),transparent 65%),var(--nuit2);border-radius:14px;aspect-ratio:16/10;display:grid;place-items:center;border:2px solid var(--vclair)}
+.engin .vis img{width:92%;height:auto}
+.surnom{font-family:var(--titre);color:var(--or);font-size:20px}
+.stats{display:grid;gap:9px;margin:14px 0}
+.stat{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:16px}
+.stat i{display:block;height:12px;border-radius:6px;background:#2a1a40;overflow:hidden}
+.stat i u{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--or));border-radius:6px}
+.stat em{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.engin{grid-template-columns:minmax(0,1fr)}}
+/* note */
+.note{display:grid;gap:8px}
+.ligne{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.6em;gap:12px;align-items:center;font-size:17px}
+.ligne .barre-n{height:26px;border-radius:7px;background:#251636;position:relative;overflow:hidden}
+.ligne .barre-n u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--vclair),var(--neon));border-radius:7px}
+.ligne.ici .barre-n u{background:linear-gradient(90deg,var(--orange),var(--or))}
+.ligne.tip .barre-n::after{content:"pourboires";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--orclair);font-weight:700}
+.ligne b{font-family:var(--titre);font-weight:400;font-size:20px;color:var(--or)}
+.ligne em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* téléchargement */
+.plateforme{display:flex;flex-direction:column;gap:6px}
+.plateforme .ic.gros{font-size:60px;color:var(--or)}
+.plateforme h3{margin:6px 0 2px}
+.plateforme .meta{color:var(--gris);font-size:17px}
+.plateforme .btn{margin-top:auto;justify-content:center}
+.plateforme .bas{margin-top:14px}
+.etat{display:inline-block;align-self:flex-start;font-weight:700;font-size:15px;padding:3px 10px;border-radius:999px;background:rgba(54,210,122,.15);color:var(--vert);border:1px solid var(--vert)}
+.etat.bientot{background:rgba(255,194,26,.12);color:var(--or);border-color:var(--or)}
+ol.pas{margin:0;padding-left:1.3em}
+ol.pas li{margin-bottom:6px}
+code{font-size:15px;background:#0b0616;border:1px solid var(--vclair);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+details{background:var(--nuit2);border:2px solid var(--violet);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:19px}
+details p{margin:10px 0 2px;color:var(--gris)}
+/* pied */
+.pied{background:#0b0616;border-top:4px solid var(--or)}
+.pied .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.pied a{color:var(--gris);text-decoration:none;display:block;padding:3px 0}
+.pied a:hover{color:var(--or)}
+.pied h3{font-size:22px}
+.pied small{display:block;color:#8f82a8;font-size:15px;margin-top:20px}
+@media(max-width:700px){.pied .in{grid-template-columns:minmax(0,1fr)}}
+/* accueil enrichi */
+.mini-engins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:900px){.mini-engins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.me{display:flex;flex-direction:column;text-decoration:none;color:var(--blanc);background:linear-gradient(180deg,var(--violet),var(--nuit2));border:2px solid var(--vclair);border-radius:16px;padding:14px;transition:transform .15s,border-color .15s}
+.me:hover{transform:translateY(-4px);border-color:var(--or)}
+.me .ph{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 75%,rgba(255,194,26,.3),transparent 65%)}
+.me .ph img{width:100%;height:auto}
+.me b{font:400 24px/1.1 var(--titre)}
+.me .sn{color:var(--or);font-weight:700}
+.me .kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;color:var(--gris);font-size:16px}
+.me .kv span{white-space:nowrap}
+.mosaique{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;height:clamp(320px,42vw,560px)}
+.mosaique figure{margin:0;position:relative;overflow:hidden;border-radius:14px;border:2px solid var(--vclair)}
+.mosaique figure:first-child{grid-row:span 2}
+.mosaique img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .4s}
+.mosaique figure:hover img{transform:scale(1.04)}
+.mosaique figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(0deg,rgba(10,4,20,.9),transparent);font-weight:700;font-size:16px;pointer-events:none}
+@media(max-width:700px){.mosaique{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;height:auto}.mosaique figure{aspect-ratio:16/10}.mosaique figure:first-child{grid-row:auto;grid-column:span 2}}
+.jauge{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:conic-gradient(var(--or) 0 50%,#2a1a40 50%);box-shadow:0 0 0 6px var(--violet),0 0 40px rgba(155,92,255,.35)}
+.jauge>div{width:74%;aspect-ratio:1;border-radius:50%;background:var(--nuit2);display:grid;place-items:center;text-align:center}
+.jauge b{display:block;font:400 clamp(56px,7vw,80px)/1 var(--titre);color:var(--or)}
+.jauge span{color:var(--gris);font-size:17px}
+.puces{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.puces li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.puces .ic{color:var(--or);font-size:28px}
+.defile{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;padding-bottom:10px;margin-top:20px;scroll-snap-type:x mandatory}
+.defile .lieu{scroll-snap-align:start}
+.journee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:24px;border-radius:16px;overflow:hidden;border:2px solid var(--vclair)}
+.journee div{padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.journee b{font:400 34px/1 var(--titre)}
+.journee h3{font-size:22px;margin:8px 0 4px}
+.journee p{font-size:16px;margin:0}
+@media(max-width:820px){.journee{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.journee{grid-template-columns:minmax(0,1fr)}.journee div{min-height:0}}
+.plats{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
+.plats a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:var(--blanc);background:var(--violet);border:2px solid var(--vclair);border-radius:14px;padding:10px 16px}
+.plats a:hover{border-color:var(--or)}
+.plats .ic{font-size:36px;color:var(--or)}
+.plats b{font:400 22px/1.1 var(--titre);display:inline;margin-right:10px}
+.plats span{color:var(--gris);font-size:16px}
+@media(max-width:760px){.plats{grid-template-columns:minmax(0,1fr)}}
+.final{text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(242,138,10,.45),transparent 60%),var(--violet)}
+.final img{width:min(360px,70vw);margin:0 auto 10px}
+.final p{margin-inline:auto}
+.final .btns{justify-content:center}
+/* visionneuse */
+.vision{position:fixed;inset:0;z-index:50;background:rgba(8,3,16,.94);display:none;place-items:center;padding:16px}
+.vision.ouverte{display:grid}
+.vision img{max-height:86vh;border-radius:12px;border:2px solid var(--or)}
+.vision p{text-align:center;color:var(--gris);margin:12px auto 0}
+.vision button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:2px solid var(--or);background:var(--violet);color:var(--or);cursor:pointer}
+</style>
+</head>
+<body>
+<header class="barre"><div class="in">
+  <a class="marque" href="#accueil"><img src="img/icone.png" alt=""><span>Tozo Bula</span></a>
+  <nav class="nav" aria-label="Pages">
+    <a href="#accueil">Accueil</a><a href="#jeu">Le jeu</a><a href="#kinshasa">Kinshasa</a><a href="#engins">Les engins</a><a href="#carriere">Carrière</a><a href="#legetec">Le studio</a><a class="dl" href="#telecharger"><span class="ic">download</span> Télécharger</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section data-page="accueil">
+  <div class="heros">
+    <img src="img/hero.jpg" alt="Avenue de Kinshasa au coucher du soleil, taxis jaunes et motos">
+    <div class="in band" style="padding-block:0">
+      <img class="logo" src="img/logo.png" alt="Tozo Bula, le jeu des transports de Kinshasa">
+      <p>Prends ton guidon ou ton volant, charge tes clients et deviens le chauffeur le plus respecté de Kinshasa.</p>
+      <div class="btns"><a class="btn or" href="#telecharger"><span class="ic">download</span> Télécharger le jeu</a><a class="btn vio" href="#jeu"><span class="ic">sports_esports</span> Découvrir le jeu</a></div>
+      <div class="plat">Windows et Mac disponibles · Android bientôt sur Google Play</div>
+    </div>
+  </div>
+  <div class="route" aria-hidden="true">
+    <img src="img/engin_taxi.png" alt="" style="animation-duration:9s">
+    <img src="img/engin_moto.png" alt="" style="animation-duration:7s;animation-delay:-4s;height:70px">
+    <img src="img/engin_sprinter.png" alt="" style="animation-duration:13s;animation-delay:-6s;height:96px">
+    <img src="img/engin_tricycle.png" alt="" style="animation-duration:11s;animation-delay:-9s;height:78px">
+  </div>
+  <div class="band"><div class="in">
+    <h2>Kinshasa, rue par rue</h2>
+    <p class="sous">Les vraies avenues, les vrais quartiers, l'heure qu'il est vraiment à Kin. Tu reconnais ton coin.</p>
+    <div class="chiffres" style="margin-top:22px">
+      <div><b>24</b><span>communes, de Gombe à Maluku</span></div>
+      <div><b>1 676</b><span>lieux emblématiques</span></div>
+      <div><b>9 810</b><span>adresses où prendre ou déposer</span></div>
+      <div><b>4</b><span>engins : wewa, moto ya 3 pneus, taxi, bus</span></div>
+      <div><b>/100</b><span>ta note de chauffeur</span></div>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="in grille g3">
+    <div class="pilier"><img src="img/gombe.jpg" alt="Boulevard de Gombe à l'heure dorée, moto-taxi au premier plan" data-zoom="Gombe à l'heure dorée"><h3><span class="ic">two_wheeler</span> Conduis</h3><p>Moto 125, tricycle, taxi ou minibus : chaque engin a son poids, sa vitesse, sa conso. Les nids-de-poule, les bouchons et la pluie font le reste.</p></div>
+    <div class="pilier"><img src="img/montee.jpg" alt="Une cliente monte dans le taxi par la porte côté trottoir" data-zoom="La cliente ouvre la porte côté trottoir et s'installe"><h3><span class="ic">person_pin_circle</span> Transporte</h3><p>Une commande tombe, le GPS te guide jusqu'au client, il ouvre la portière, s'installe, et tu l'emmènes à bon port. À l'heure, si possible.</p></div>
+    <div class="pilier"><img src="img/ecran_classement.jpg" alt="Écran des classements en francs Bula" data-zoom="Classement de la commune, en francs Bula"><h3><span class="ic">emoji_events</span> Grimpe</h3><p>Chaque franc Bula gagné compte au classement de ta commune et de toute la ville, par jour, par semaine et depuis le début.</p></div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in">
+    <h2>Choisis ton engin</h2>
+    <p class="sous">Quatre métiers de la rue kinoise. Une carrière pour chacun, sur le même compte.</p>
+    <div class="mini-engins" id="mini-engins"></div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Une journée à Kin</h2>
+    <p class="sous">Le ciel du jeu suit l'heure réelle de Kinshasa. Chaque moment change la ville, et tes clients.</p>
+    <div class="journee">
+      <div style="background:linear-gradient(160deg,#ffb347,#c4512a)"><b>6 h</b><h3>Le matin doré</h3><p>Les premiers clients vont au travail. Les grands axes se remplissent vite.</p></div>
+      <div style="background:linear-gradient(160deg,#3fb8ff,#1d5f9e)"><b>12 h</b><h3>Plein midi</h3><p>Lumière blanche, marchés pleins, piétons partout aux carrefours.</p></div>
+      <div style="background:linear-gradient(160deg,#e05cff,#5a1f86)"><b>18 h</b><h3>Le crépuscule</h3><p>Tout le monde rentre. C'est l'heure des bouchons, et des bonnes courses.</p></div>
+      <div style="background:linear-gradient(160deg,#2b1546,#0b0616)"><b>22 h</b><h3>La nuit</h3><p>Phares et lampadaires. Moins de monde, plus de prudence.</p></div>
+    </div>
+    <div class="mosaique">
+      <figure><img src="img/vue_stade.jpg" alt="Vue sur le Stade des Martyrs au-dessus des toits" data-zoom="Le Stade des Martyrs au-dessus des toits de Kinshasa"><figcaption>Le Stade des Martyrs au-dessus des toits</figcaption></figure>
+      <figure><img src="img/gombe.jpg" alt="Gombe à l'heure dorée" data-zoom="Gombe, heure dorée"><figcaption>Gombe, heure dorée</figcaption></figure>
+      <figure><img src="img/socimat.jpg" alt="Boulevard à midi" data-zoom="Le grand boulevard à midi"><figcaption>Le boulevard à midi</figcaption></figure>
+      <figure><img src="img/vue_sozacom.jpg" alt="Tour Sozacom" data-zoom="La tour Sozacom, boulevard du 30 Juin"><figcaption>Boulevard du 30 Juin</figcaption></figure>
+      <figure><img src="img/limete.jpg" alt="Limete le soir" data-zoom="Limete au crépuscule"><figcaption>Limete au crépuscule</figcaption></figure>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in duo">
+    <div class="jauge" aria-label="Note de départ 50 sur 100"><div><div><b>50</b><span>sur 100 au départ</span></div></div></div>
+    <div>
+      <h2>Ta réputation, c'est ton gagne-pain</h2>
+      <p>Chaque chauffeur a une note sur 100. Elle décide de la longueur des courses que les clients te confient, et donc de ce que tu gagnes.</p>
+      <ul class="puces">
+        <li><span class="ic">schedule</span><span><b>À l'heure</b> : la note monte, les courses s'allongent, jusqu'à 9 km à 100.</span></li>
+        <li><span class="ic">payments</span><span><b>Au-dessus de 60</b> : les pourboires arrivent, jusqu'à 20 % du prix.</span></li>
+        <li><span class="ic">car_crash</span><span><b>Chocs, annulations, retards</b> : la note descend, les clients se méfient.</span></li>
+      </ul>
+      <div class="btns"><a class="btn vio" href="#carriere"><span class="ic">work</span> Tout sur le Mode Carrière</a></div>
+    </div>
+  </div></div>
+  <div class="sacree band"><div class="in">
+    <span class="ic" aria-hidden="true">volunteer_activism</span>
+    <div><h2>La vie est sacrée</h2><p style="font-size:20px">Ici, les piétons ne sont jamais des cibles. Toucher quelqu'un coûte une amende, des points de note, et parfois ta carrière. Tozo Bula récompense le chauffeur qui ramène tout le monde entier à la maison.</p></div>
+  </div></div>
+  <div class="band" style="padding-bottom:0"><div class="in">
+    <h2>Les monuments sont là</h2>
+    <p class="sous">Modélisés un par un et posés à leur vraie place. Fais glisser pour en voir plus.</p>
+    <div class="defile" id="mini-lieux"></div>
+  </div></div>
+  <div class="band"><div class="in duo">
+    <div><h2>Une ville qui vit sans toi</h2><p class="sous">Les taxis jaunes se faufilent, les wewa remontent les files, la foule traverse au marché. Le soleil se couche à l'heure de Kinshasa et la ville s'allume.</p><div class="btns"><a class="btn vio" href="#kinshasa"><span class="ic">location_city</span> Visiter Kinshasa</a></div></div>
+    <div class="img"><img class="cap" src="img/limete.jpg" alt="Boulevard de Limete au crépuscule, phares allumés" data-zoom="Limete au crépuscule"></div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in duo inv">
+    <div class="img"><img class="cap" src="img/ecran_accueil.jpg" alt="Menu principal du jeu" data-zoom="Le menu principal : Mode Carrière, conduite libre, mode à pied, marché"></div>
+    <div>
+      <h2>Un compte, tous tes appareils</h2>
+      <p>Crée ton compte une fois, avec ta commune. Tes quatre carrières sont sauvegardées en ligne : commence sur ordinateur, continue sur ton téléphone dès la sortie Android.</p>
+      <div class="plats">
+        <a href="#telecharger"><span class="ic">desktop_windows</span><div><b>Windows</b><span>Disponible</span></div></a>
+        <a href="#telecharger"><span class="ic">laptop_mac</span><div><b>Mac</b><span>Disponible</span></div></a>
+        <a href="#telecharger"><span class="ic">android</span><div><b>Android</b><span>Bientôt sur Google Play</span></div></a>
+      </div>
+    </div>
+  </div></div>
+  <div class="band final"><div class="in">
+    <img src="img/logo.png" alt="Tozo Bula">
+    <h2>Kinshasa t'attend au volant</h2>
+    <p class="sous">Prends ton premier client aujourd'hui. La ville est grande, la route est longue, et ta note commence à 50.</p>
+    <div class="btns"><a class="btn or" href="#telecharger"><span class="ic">download</span> Télécharger le jeu</a><a class="btn vio" href="#legetec"><span class="ic">chat</span> Écrire au studio</a></div>
+  </div></div>
+</section>
+
+<!-- ============ LE JEU ============ -->
+<section data-page="jeu">
+  <div class="tete band"><img src="img/socimat.jpg" alt=""><div class="in"><h1>Le jeu</h1><p>Un jeu de conduite et de transport, pensé à Kinshasa, pour ceux qui la connaissent par cœur.</p></div></div>
+  <div class="band"><div class="in">
+    <h2>Cinq façons de jouer</h2>
+    <div class="grille g3" style="margin-top:20px">
+      <div class="pan mode cle"><span class="ic">work</span><h3>Mode Carrière</h3><p>Le cœur du jeu. Tu commences avec ton premier engin, une note de 50 sur 100 et des petites courses dans le quartier. Prends des clients, fais le plein, paie l'entretien et les amendes, achète mieux. Une carrière par engin : jusqu'à quatre carrières en parallèle sur le même compte.</p></div>
+      <div class="pan doux mode"><span class="ic">directions_car</span><h3>Conduite libre</h3><p>Tous les engins, toute la ville, sans compteur ni client. Pour apprendre les avenues ou juste rouler au coucher du soleil.</p></div>
+      <div class="pan doux mode"><span class="ic">directions_walk</span><h3>Libre à pied</h3><p>Descends et marche parmi la foule : marchés, ronds-points, monuments, à hauteur d'homme.</p></div>
+      <div class="pan doux mode"><span class="ic">storefront</span><h3>Marché</h3><p>Engins neufs et d'occasion, équipements, services. Le stock d'occasion change chaque jour : repasse, la bonne affaire viendra.</p></div>
+      <div class="pan doux mode"><span class="ic">leaderboard</span><h3>Classement</h3><p>Ville entière ou ta commune, toutes catégories ou par engin, aujourd'hui, cette semaine ou depuis le début.</p></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in">
+    <h2>Une course, du début à la fin</h2>
+    <p class="sous">Tout se passe dans la rue, sans écran de chargement entre deux étapes.</p>
+    <div class="etapes">
+      <div class="etape"><div class="rond"><span class="ic">notifications_active</span></div><div><b>La commande</b><p>Un client à moins d'un kilomètre de route. Tu acceptes ou tu laisses filer.</p></div></div>
+      <div class="etape"><div class="rond"><span class="ic">navigation</span></div><div><b>Le GPS</b><p>Une voix te guide virage par virage jusqu'au client, sur les vraies routes.</p></div></div>
+      <div class="etape"><div class="rond"><span class="ic">person_pin_circle</span></div><div><b>La prise</b><p>Arrête-toi au bord. Le client marche jusqu'à la porte côté trottoir et monte.</p></div></div>
+      <div class="etape"><div class="rond"><span class="ic">route</span></div><div><b>Le trajet</b><p>Bouchons, pluie, police. Chaque choc avec ton client lui coûte du confort et te coûte des points.</p></div></div>
+      <div class="etape"><div class="rond"><span class="ic">place</span></div><div><b>Le dépôt</b><p>Devant un lieu connu ou devant sa parcelle, au bon côté de la rue.</p></div></div>
+      <div class="etape"><div class="rond"><span class="ic">payments</span></div><div><b>La paie</b><p>Le prix de la course, un pourboire si ta note dépasse 60, et ta note qui bouge.</p></div></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="in">
+    <h2>Ce qui rend la ville vivante</h2>
+    <div class="grille g3" style="margin-top:22px">
+      <div class="sys"><span class="ic">record_voice_over</span><div><h3>GPS qui parle</h3><p>Annonce les virages, le client devant toi, le point de dépôt. En français.</p></div></div>
+      <div class="sys"><span class="ic">traffic</span><div><h3>Trafic kinois</h3><p>Taxis, motos, bus et camions avec leurs habitudes. Les grands axes bouchent aux heures de pointe.</p></div></div>
+      <div class="sys"><span class="ic">groups</span><div><h3>Foule</h3><p>Des milliers de piétons générés à la volée, plus denses près des marchés et des arrêts.</p></div></div>
+      <div class="sys"><span class="ic">schedule</span><div><h3>L'heure de Kin</h3><p>Le jour et la nuit suivent l'heure réelle de Kinshasa. Le matin doré, le midi blanc, le soir violet.</p></div></div>
+      <div class="sys"><span class="ic">thunderstorm</span><div><h3>Pluie</h3><p>La route glisse, la visibilité baisse, et les clients sont plus pressés de monter.</p></div></div>
+      <div class="sys"><span class="ic">car_crash</span><div><h3>Vrais chocs</h3><p>À grande vitesse, les véhicules sont projetés, glissent et s'arrêtent selon leur masse. Une moto ne pousse pas un bus.</p></div></div>
+      <div class="sys"><span class="ic">gavel</span><div><h3>Police et amendes</h3><p>Excès de vitesse, sens interdit, feu rouge, signal d'un agent ignoré : chaque infraction a son tarif en francs Bula.</p></div></div>
+      <div class="sys"><span class="ic">local_gas_station</span><div><h3>Carburant</h3><p>Chaque engin consomme selon sa charge. Le litre d'essence suit le prix à la pompe de Kinshasa.</p></div></div>
+      <div class="sys"><span class="ic">cloud_sync</span><div><h3>Compte et sauvegarde</h3><p>Tes carrières sont sauvegardées en ligne : retrouve-les sur un autre appareil avec le même compte.</p></div></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in duo">
+    <div>
+      <h2>Commandes</h2>
+      <p>Sur téléphone, tout se joue au doigt : volant ou guidon à l'écran, pédales, bouton de vue. Sur ordinateur, au clavier :</p>
+      <div class="scroll"><table>
+        <tr><th>Action</th><th>Touche</th></tr>
+        <tr><td>Accélérer, freiner, tourner</td><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd></td></tr>
+        <tr><td>Frein</td><td><kbd>Espace</kbd></td></tr>
+        <tr><td>Se replacer sur la route</td><td><kbd>R</kbd></td></tr>
+        <tr><td>Changer de vue</td><td><kbd>V</kbd></td></tr>
+        <tr><td>Mesures de performance</td><td><kbd>F3</kbd></td></tr>
+      </table></div>
+    </div>
+    <div class="img"><img class="cap" src="img/vue_sozacom.jpg" alt="Le boulevard du 30 Juin et la tour Sozacom" data-zoom="Le boulevard du 30 Juin, la tour Sozacom au loin"><div class="leg">Le boulevard du 30 Juin et la tour Sozacom.</div></div>
+  </div></div>
+</section>
+
+<!-- ============ KINSHASA ============ -->
+<section data-page="kinshasa">
+  <div class="tete band" style="min-height:420px"><img src="img/vue_stade.jpg" alt=""><div class="in"><h1>Kinshasa</h1><p>Toute la ville-province : ses 24 communes, ses avenues sous leur vrai nom, ses monuments à leur place.</p></div></div>
+  <div class="band"><div class="in">
+    <h2>Trois heures, trois villes</h2>
+    <p class="sous">Le ciel suit l'heure de Kinshasa. Captures prises dans le jeu.</p>
+    <div class="grille g3" style="margin-top:20px">
+      <div class="heure"><img src="img/gombe.jpg" alt="Gombe le matin" data-zoom="Gombe, heure dorée"><div><b>Heure dorée</b><span>Gombe, entre les tours, la lumière rase.</span></div></div>
+      <div class="heure"><img src="img/socimat.jpg" alt="Boulevard à midi" data-zoom="Échangeur et boulevard à midi"><div><b>Plein midi</b><span>Le grand boulevard, la chaleur, les taxis jaunes.</span></div></div>
+      <div class="heure"><img src="img/limete.jpg" alt="Limete le soir" data-zoom="Limete au crépuscule"><div><b>Crépuscule</b><span>Limete s'allume, les phares prennent le relais.</span></div></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in">
+    <h2>Les lieux qu'on reconnaît</h2>
+    <p class="sous">Modélisés un par un pour le jeu, puis posés à leur vraie place sur la carte.</p>
+    <div class="lieux" id="lieux" style="margin-top:20px"></div>
+  </div></div>
+  <div class="band"><div class="in duo">
+    <div>
+      <h2>Les 24 communes</h2>
+      <p>Chaque commune a son classement, ses lieux et ses clients. Les communes en or sont celles du cœur de la ville, là où tombent le plus de commandes au début.</p>
+      <div class="communes" id="communes"></div>
+    </div>
+    <div class="pan">
+      <h3>Une économie à la kinoise</h3>
+      <p>On paie en <b class="or">francs Bula</b>, calqués un pour un sur le franc congolais. Les prix du jeu viennent des prix de la rue : course, carburant à la pompe, pièces, amendes.</p>
+      <p>Chaque valeur garde sa source. Celles qui ne sont pas encore vérifiées sont marquées et ajustées au fil des versions.</p>
+      <p style="margin:0">Les adresses de dépôt sont de vraies adresses de rue : la moitié des clients qui rentrent chez eux se font déposer devant leur parcelle.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ ENGINS ============ -->
+<section data-page="engins">
+  <div class="band" style="padding-bottom:10px"><div class="in"><h1>Les engins</h1><p class="sous">Quatre engins du quotidien kinois, chacun avec sa physique, sa capacité et son métier.</p></div></div>
+  <div class="band" style="padding-top:10px"><div class="in grille" id="engins" style="gap:26px"></div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in">
+    <h2>Côte à côte</h2>
+    <div class="scroll" style="margin-top:16px"><table>
+      <thead><tr><th>Engin</th><th class="n">Vitesse max</th><th class="n">Places</th><th class="n">Clients par course</th><th class="n">Conso à vide</th><th class="n">Réservoir</th></tr></thead>
+      <tbody id="compare"></tbody>
+    </table></div>
+    <p class="leg">Consommation en litres aux 100 km, à vide ; elle monte quand l'engin est chargé.</p>
+  </div></div>
+</section>
+
+<!-- ============ CARRIERE ============ -->
+<section data-page="carriere">
+  <div class="tete band"><img src="img/ecran_carrieres.jpg" alt=""><div class="in"><h1>Mode Carrière</h1><p>Ta réputation se construit course après course. Plus elle monte, plus la ville t'ouvre ses longues courses.</p></div></div>
+  <div class="band"><div class="in duo">
+    <div>
+      <h2>Ta note sur 100 décide de tes courses</h2>
+      <p>Tout chauffeur démarre à <b class="or">50</b>. À ce niveau, les clients ne te confient que des trajets courts, jusqu'à 1,8 km de route. Sois à l'heure, ne secoue pas tes passagers, respecte les piétons, et la note grimpe.</p>
+      <p>À 100, un client peut te confier une course de 9 km. Au-dessus de 60, les pourboires apparaissent, jusqu'à 20 % du prix à 100.</p>
+      <p class="leg">Distance maximale d'une course selon la note. Le tricycle fait 80 % de ces distances, le minibus 120 %.</p>
+    </div>
+    <div class="pan doux"><div class="note" id="note"></div></div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in duo inv">
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>Ce qui arrive</th><th class="n">Note</th></tr></thead>
+        <tbody id="variations"></tbody>
+      </table></div>
+      <p class="leg">Un gain compte un peu moins quand la note est déjà haute.</p>
+    </div>
+    <div><h2>Ce qui fait bouger la note</h2><p>La ponctualité rapporte, les chocs et les annulations coûtent. Blesser un piéton coûte le plus cher de tout : c'est le prix de « la vie est sacrée ».</p><p>Une course en léger retard rapporte encore un peu. Une offre qu'on laisse expirer coûte presque rien. Une annulation, beaucoup plus.</p></div>
+  </div></div>
+  <div class="band"><div class="in duo">
+    <div>
+      <h2>Un compte, quatre carrières</h2>
+      <p>Crée ton compte avec un identifiant, un mot de passe et ta commune. Ensuite, une carrière par engin : moto, tricycle, taxi et bus, chacune avec son argent, sa note et ses progrès.</p>
+      <p>Pas de réseau ? Le jeu te propose de continuer hors ligne ; ta carrière se synchronise au retour de la connexion.</p>
+    </div>
+    <div class="img"><img class="cap" src="img/ecran_compte.jpg" alt="Écran de création de compte" data-zoom="Créer son compte ou se reconnecter"></div>
+  </div></div>
+  <div class="band" style="background:var(--violet)"><div class="in duo inv">
+    <div class="img"><img class="cap" src="img/ecran_classement.jpg" alt="Classements par commune" data-zoom="Les classements en francs Bula"></div>
+    <div>
+      <h2>Le classement de ta commune</h2>
+      <p>Les gains de chaque course remontent au classement. Compare-toi à toute la ville ou seulement à ta commune, tous engins confondus ou à ta catégorie, aujourd'hui, cette semaine ou depuis le début.</p>
+      <p>Le meilleur taxi de Limete n'est pas forcément le meilleur de Kinshasa. À toi de voir lequel tu veux être.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ TELECHARGER ============ -->
+<section data-page="telecharger">
+  <div class="band" style="padding-bottom:10px"><div class="in"><h1>Télécharger Tozo Bula</h1><p class="sous">Version <b id="version">1.0 en test</b>. Le même compte marche sur toutes les plateformes.</p></div></div>
+  <div class="band" style="padding-top:14px"><div class="in grille g3">
+    <div class="pan plateforme"><span class="ic gros">android</span><span class="etat bientot">Bientôt</span><h3>Android</h3><div class="meta">Google Play, publication en cours<br>Environ 390 Mo · Android 7 ou plus récent</div><p style="margin-top:10px">Pensé d'abord pour le téléphone : réglages de qualité adaptés, commandes tactiles, testé sur Tecno Camon 40.</p><a class="btn off bas" id="bt-android" aria-disabled="true"><span class="ic">schedule</span> Bientôt sur Google Play</a></div>
+    <div class="pan plateforme"><span class="ic gros">desktop_windows</span><span class="etat">Disponible</span><h3>Windows</h3><div class="meta">Windows 10 ou 11, 64 bits<br>Archive zip de 362 Mo</div><p style="margin-top:10px">Un seul fichier TozoBula.exe à lancer après décompression, sans installation.</p><a class="btn or bas" id="bt-windows" target="_blank" rel="noopener"><span class="ic">download</span> Télécharger pour Windows</a></div>
+    <div class="pan plateforme"><span class="ic gros">laptop_mac</span><span class="etat">Disponible</span><h3>Mac</h3><div class="meta">macOS 10.13 ou plus récent<br>Intel et Apple Silicon · zip de 396 Mo</div><p style="margin-top:10px">Une seule application « Tozo Bula » à glisser dans le dossier Applications.</p><a class="btn or bas" id="bt-mac" target="_blank" rel="noopener"><span class="ic">download</span> Télécharger pour Mac</a></div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in">
+    <h2>Installer en deux minutes</h2>
+    <div class="grille g3" style="margin-top:18px">
+      <div><h3><span class="ic or">android</span> Android</h3><ol class="pas"><li>Ouvre la page Tozo Bula sur Google Play dès sa sortie.</li><li>Appuie sur Installer.</li><li>Lance le jeu, crée ton compte ou reconnecte-toi.</li></ol></div>
+      <div><h3><span class="ic or">desktop_windows</span> Windows</h3><ol class="pas"><li>Clic droit sur le zip, puis « Extraire tout ».</li><li>Lance <b>TozoBula.exe</b>.</li><li>Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même ». Le jeu n'est pas encore signé.</li></ol></div>
+      <div><h3><span class="ic or">laptop_mac</span> Mac</h3><ol class="pas"><li>Double-clique sur le zip, puis glisse « Tozo Bula » dans Applications.</li><li>La première fois : clic droit (ou Ctrl + clic) sur l'app, « Ouvrir », puis encore « Ouvrir ».</li><li>Si macOS dit que l'app est endommagée, tape dans le Terminal : <code>xattr -cr /Applications/Tozo\ Bula.app</code> puis relance.</li></ol></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="in duo" style="align-items:start">
+    <div>
+      <h2>Configuration</h2>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th>Minimum</th></tr></thead>
+        <tr><td><b>Android</b></td><td>Android 7, OpenGL ES 3.0, 1 Go d'espace libre</td></tr>
+        <tr><td><b>Windows</b></td><td>Windows 10 ou 11 en 64 bits, carte graphique compatible OpenGL 3.3, 1 Go d'espace libre</td></tr>
+        <tr><td><b>Mac</b></td><td>macOS 10.13 ou plus récent, Intel ou Apple Silicon, 1 Go d'espace libre</td></tr>
+      </table></div>
+      <p class="leg">Sur un ordinateur ou un téléphone ancien, baisse la qualité graphique dans Réglages.</p>
+    </div>
+    <div>
+      <h2>Questions fréquentes</h2>
+      <details><summary>Je peux jouer sans Internet ?</summary><p>Oui. Le compte, la sauvegarde en ligne et les classements demandent une connexion ; sans elle, ta carrière continue sur l'appareil et se synchronise plus tard.</p></details>
+      <details><summary>Je retrouve ma carrière sur un autre appareil ?</summary><p>Oui, connecte-toi avec le même identifiant : tes quatre emplacements de carrière sont sauvegardés en ligne.</p></details>
+      <details><summary>Pourquoi Windows ou macOS m'avertit ?</summary><p>Le jeu n'est pas encore signé par Microsoft ni par Apple. Les étapes ci-dessus permettent de l'ouvrir quand même ; la signature viendra avec la version finale.</p></details>
+      <details><summary>Où sont mes sauvegardes sur Windows ?</summary><p>Dans <code>%APPDATA%\Godot\app_userdata\Tozo Bula</code>.</p></details>
+      <details><summary>J'ai trouvé un bug.</summary><p>Écris au studio (page Le studio) avec ta plateforme, ton appareil et une capture ou une vidéo d'écran : c'est ce qui aide le plus.</p></details>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<section data-page="legetec">
+  <div class="tete band"><img src="img/hero.jpg" alt=""><div class="in"><h1>Fait à Kinshasa</h1><p>Tozo Bula est créé par LEGETEC SARL, un studio numérique kinois.</p></div></div>
+  <div class="band"><div class="in duo" style="align-items:start">
+    <div>
+      <h2>LEGETEC SARL</h2>
+      <p>LEGETEC conçoit des sites, des applications et des jeux pour l'Afrique francophone, depuis Limete, Cité du Fleuve. Tozo Bula est né d'une idée simple : un jeu où Kinshasa n'est pas un décor emprunté, mais la ville telle qu'on la vit chaque jour, avec ses wewa, ses motos à trois pneus, ses taxis jaunes et ses bus pleins.</p>
+      <p>Le jeu est construit avec le moteur libre Godot, pensé d'abord pour les téléphones qu'on trouve vraiment dans la rue à Kin, puis porté sur Windows et Mac.</p>
+      <p>Direction et création : <b>Denis Lege</b>, gérant de LEGETEC.</p>
+    </div>
+    <div class="pan">
+      <h3>Contact</h3>
+      <p>Presse, partenariats, bugs, idées de lieux à ajouter : le studio répond.</p>
+      <div class="btns" style="margin-top:6px">
+        <a class="btn or" id="bt-wa" target="_blank" rel="noopener"><span class="ic">chat</span> WhatsApp</a>
+        <a class="btn vio" id="bt-tel"><span class="ic">call</span> Appeler</a>
+      </div>
+      <p class="leg" id="tel-txt" style="margin-top:12px"></p>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--nuit2)"><div class="in grille g3">
+    <div class="sys"><span class="ic">location_city</span><div><h3>Une vraie carte</h3><p>Réseau routier, communes et lieux tirés de données géographiques, sans avenue inventée ni renommée.</p></div></div>
+    <div class="sys"><span class="ic">phone_android</span><div><h3>Téléphone d'abord</h3><p>Chaque nouveauté est mesurée sur un téléphone d'entrée de gamme avant d'être gardée.</p></div></div>
+    <div class="sys"><span class="ic">volunteer_activism</span><div><h3>Un jeu respectueux</h3><p>Pas de logos réels, pas de visages réels, pas de violence gratuite. La vie est sacrée.</p></div></div>
+  </div></div>
+</section>
+</main>
+
+<footer class="pied band"><div class="in">
+  <div><a class="marque" href="#accueil" style="display:flex"><img src="img/icone.png" alt=""><span>Tozo Bula</span></a><p style="color:var(--gris);margin-top:12px">Le jeu des transports de Kinshasa. Windows et Mac disponibles, Android bientôt sur Google Play.</p><a class="btn or" href="#telecharger" style="display:inline-flex;color:#2a1200;padding:10px 22px"><span class="ic">download</span> Télécharger</a></div>
+  <div><h3>Le jeu</h3><a href="#jeu">Modes et systèmes</a><a href="#kinshasa">Kinshasa</a><a href="#engins">Les engins</a><a href="#carriere">Mode Carrière</a></div>
+  <div><h3>Studio</h3><a href="#legetec">LEGETEC SARL</a><a href="#telecharger">Installation et FAQ</a><a href="#legetec">Contact</a></div>
+</div><div class="in"><small>© 2026 LEGETEC SARL, Kinshasa. Tozo Bula est une œuvre de fiction : les véhicules, personnes et commerces du jeu sont inventés.</small></div></footer>
+
+<div class="vision" id="vision" role="dialog" aria-modal="true" aria-label="Image agrandie"><button type="button" id="fermer" aria-label="Fermer"><span class="ic">close</span></button><div><img id="vision-img" alt=""><p id="vision-txt"></p></div></div>
+
+<script>
+{
+/* Liens de téléchargement : remplir ici quand les fichiers sont hébergés. Vide = bouton « Recevoir le lien » par WhatsApp. */
+const LIENS = {android: "", windows: "https://github.com/monsieurdenislege-hub/tozo-bula-telechargement/releases/latest/download/TozoBula_Windows.zip", mac: "https://github.com/monsieurdenislege-hub/tozo-bula-telechargement/releases/latest/download/TozoBula_Mac.zip"};
+const VERSION = "1.0.0-rc23";
+const WHATSAPP = "243859705518";
+const TEL_AFFICHE = "+243 859 705 518";
+
+const ENGINS = [
+  {id:"moto", nom:"Moto 125", surnom:"« wewa »", img:"engin_moto.png", vmax:90, places:2, clients:1, conso:2.6, res:11,
+   txt:"La reine des embouteillages. Légère, nerveuse, de 0 à 50 km/h en 5 à 6 secondes. Le pilote se penche dans les virages et ton client tient bon derrière toi. Les courses moto se font surtout dans les avenues et les rues de quartier, là où les voitures n'osent pas."},
+  {id:"tricycle", nom:"Tricycle", surnom:"« moto ya trois pneus »", img:"engin_tricycle.png", vmax:60, places:3, clients:3, conso:4.5, res:10,
+   txt:"Trois roues, trois passagers, et une sacrée capacité de charge. Lent mais increvable, il sert aussi aux marchandises. Ses courses sont un peu plus courtes que celles des autres engins."},
+  {id:"taxi", nom:"Taxi", surnom:"« Ketch »", img:"engin_taxi.png", vmax:150, places:4, clients:4, conso:7.5, res:50,
+   txt:"La petite citadine jaune de Kinshasa, quatre passagers maximum comme le veut l'arrêté provincial. Les clients ouvrent la portière côté trottoir, s'installent, et se plaignent si tu prends les nids-de-poule trop vite."},
+  {id:"sprinter", nom:"Minibus", surnom:"« Sprinter »", img:"engin_sprinter.png", vmax:110, places:15, clients:8, conso:11, res:75,
+   txt:"Quinze places assises, un receveur à la porte, et parfois cinq passagers de plus serrés comme on sait le faire. Le plus rentable quand il est plein, le plus lourd à manœuvrer dans les bouchons. Ses courses vont 20 % plus loin."}
+];
+const LIEUX = [
+  ["stade.jpg","Stade des Martyrs","Kinshasa"],["mausolee.jpg","Mausolée de Laurent-Désiré Kabila","Gombe"],
+  ["echangeur.jpg","Tour de l'Échangeur","Limete"],["palais_peuple.jpg","Palais du Peuple","Lingwala"],
+  ["palais_nation.jpg","Palais de la Nation","Gombe"],["sozacom.jpg","Tour Sozacom","Gombe"],
+  ["mall.jpg","Kinshasa Mall","Gombe"],["grand_hotel.jpg","Le Grand Hôtel","Gombe"],
+  ["fleuve_hotel.jpg","Hôtel du Fleuve","Gombe"],["bcc.jpg","Banque Centrale","Gombe"],
+  ["gare.jpg","Gare Centrale","Gombe"],["aeroport.jpg","Aéroport de N'djili","N'sele"]
+];
+const COMMUNES = ["Bandalungwa","Barumbu","Bumbu","Gombe","Kalamu","Kasa-Vubu","Kimbanseke","Kinshasa","Kintambo","Kisenso","Lemba","Limete","Lingwala","Makala","Maluku","Masina","Matete","Mont-Ngafula","N'djili","N'sele","Ngaba","Ngaliema","Ngiri-Ngiri","Selembao"];
+const CENTRE = ["Gombe","Kinshasa","Barumbu","Lingwala","Kintambo","Kalamu","Kasa-Vubu","Limete"];
+const NOTE = [[0,900],[30,1200],[50,1800],[60,2400],[70,3200],[80,4500],[90,6500],[100,9000]];
+const VARIATIONS = [["Course livrée à l'heure",2],["Course en léger retard",0.6],["Offre laissée expirer",-0.3],["Course très en retard",-1.5],["Choc avec ton client à bord",-2.5],["Annulation d'une course",-4],["Piéton touché légèrement",-8],["Piéton blessé gravement",-15],["Piéton tué",-30]];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const nb = (x, d=0) => x.toLocaleString("fr-FR", {minimumFractionDigits:d, maximumFractionDigits:d});
+
+$("lieux").innerHTML = LIEUX.map(l => `<div class="lieu"><img loading="lazy" src="img/${esc(l[0])}" alt="${esc(l[1])}, modèle 3D du jeu" data-zoom="${esc(l[1])}, ${esc(l[2])}"><div><b>${esc(l[1])}</b><span>${esc(l[2])}</span></div></div>`).join("");
+$("communes").innerHTML = COMMUNES.map(c => `<span class="${CENTRE.includes(c) ? "f" : ""}">${esc(c)}</span>`).join("");
+
+$("mini-engins").innerHTML = ENGINS.map(e => `<a class="me" href="#engins"><div class="ph"><img loading="lazy" src="img/${e.img}" alt="${esc(e.nom)}"></div><b>${esc(e.nom)}</b><span class="sn">${esc(e.surnom)}</span><div class="kv"><span>${e.vmax} km/h</span><span>${e.places} places</span><span>${nb(e.conso, 1)} L/100</span></div></a>`).join("");
+$("mini-lieux").innerHTML = LIEUX.map(l => `<div class="lieu"><img src="img/${esc(l[0])}" alt="${esc(l[1])}" data-zoom="${esc(l[1])}, ${esc(l[2])}"><div><b>${esc(l[1])}</b><span>${esc(l[2])}</span></div></div>`).join("");
+const MAX = {vmax:150, places:15, conso:11, res:75};
+const stat = (lab, v, max, txt) => `<div class="stat"><span>${lab}</span><i><u style="width:${Math.round(v / max * 100)}%"></u></i><em>${txt}</em></div>`;
+$("engins").innerHTML = ENGINS.map((e, i) => `<article class="pan ${i % 2 ? "doux" : ""} engin">
+  <div class="vis"><img loading="lazy" src="img/${e.img}" alt="${esc(e.nom)} ${esc(e.surnom)}"></div>
+  <div><h2 style="margin-bottom:.1em">${esc(e.nom)}</h2><div class="surnom">${esc(e.surnom)}</div>
+  <div class="stats">${stat("Vitesse max", e.vmax, MAX.vmax, e.vmax + " km/h")}${stat("Places", e.places, MAX.places, e.places)}${stat("Conso à vide", e.conso, MAX.conso, nb(e.conso, 1) + " L/100")}${stat("Réservoir", e.res, MAX.res, e.res + " L")}</div>
+  <p style="margin:0">${esc(e.txt)}</p></div></article>`).join("");
+$("compare").innerHTML = ENGINS.map(e => `<tr><td><b>${esc(e.nom)}</b> ${esc(e.surnom)}</td><td class="n">${e.vmax} km/h</td><td class="n">${e.places}</td><td class="n">${e.clients}</td><td class="n">${nb(e.conso, 1)} L</td><td class="n">${e.res} L</td></tr>`).join("");
+
+$("note").innerHTML = NOTE.map(([n, d]) => `<div class="ligne ${n === 50 ? "ici" : ""} ${n >= 70 ? "tip" : ""}"><b>${n}</b><div class="barre-n"><u style="width:${Math.max(4, d / 9000 * 100)}%"></u></div><em>${nb(d / 1000, 1)} km</em></div>`).join("") + `<p class="leg" style="margin:6px 0 0">En or : la note de départ. Pourboires à partir de 60.</p>`;
+$("variations").innerHTML = VARIATIONS.map(([t, v]) => `<tr><td>${esc(t)}</td><td class="n ${v > 0 ? "plus" : "moins"}">${v > 0 ? "+" : "−"}${nb(Math.abs(v), v % 1 ? 1 : 0)}</td></tr>`).join("");
+
+/* téléchargements */
+$("version").textContent = "1.0 en test (" + VERSION + ")";
+const wa = txt => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
+for (const p of ["windows", "mac"]) {
+  const b = $("bt-" + p), nom = p === "mac" ? "Mac" : "Windows";
+  if (LIENS[p]) { b.href = LIENS[p]; }
+  else { b.href = wa("Bonjour LEGETEC, je veux télécharger Tozo Bula pour " + nom + "."); b.lastChild.textContent = " Recevoir le lien " + nom; b.querySelector(".ic").textContent = "send"; }
+}
+if (LIENS.android) { const b = $("bt-android"); b.href = LIENS.android; b.className = "btn or bas"; b.removeAttribute("aria-disabled"); b.innerHTML = '<span class="ic">shop</span> Google Play'; }
+$("bt-wa").href = wa("Bonjour LEGETEC, à propos de Tozo Bula : ");
+$("bt-tel").href = "tel:+" + WHATSAPP;
+$("tel-txt").textContent = TEL_AFFICHE;
+
+/* navigation par #page */
+const PAGES = [...document.querySelectorAll("[data-page]")].map(s => s.dataset.page);
+const aller = () => {
+  const id = location.hash.slice(1);
+  const page = PAGES.includes(id) ? id : "accueil";
+  document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("vue", s.dataset.page === page));
+  document.querySelectorAll(".nav a").forEach(a => a.getAttribute("href") === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const titres = {accueil:"Tozo Bula", jeu:"Le jeu · Tozo Bula", kinshasa:"Kinshasa · Tozo Bula", engins:"Les engins · Tozo Bula", carriere:"Mode Carrière · Tozo Bula", telecharger:"Télécharger · Tozo Bula", legetec:"Le studio · Tozo Bula"};
+  document.title = titres[page];
+  window.scrollTo(0, 0);
+};
+addEventListener("hashchange", aller);
+aller();
+
+/* visionneuse */
+const vision = $("vision");
+document.addEventListener("click", ev => {
+  const im = ev.target.closest("img[data-zoom]");
+  if (!im) return;
+  $("vision-img").src = im.src; $("vision-img").alt = im.alt; $("vision-txt").textContent = im.dataset.zoom;
+  vision.classList.add("ouverte"); $("fermer").focus();
+});
+const fermer = () => vision.classList.remove("ouverte");
+$("fermer").addEventListener("click", fermer);
+vision.addEventListener("click", ev => { if (ev.target === vision) fermer(); });
+addEventListener("keydown", ev => { if (ev.key === "Escape") fermer(); });
+}
+</script>
+</body>
+</html>
